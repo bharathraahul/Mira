@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg: #f4f1fb;
+  --surface: #ffffff;
+  --primary: #8b7cc8;
+  --primary-lt: #ede9f8;
+  --primary-dk: #6b5ca5;
+  --sage: #82a98e;
+  --sage-lt: #e8f3ea;
+  --muted: #b0abbf;
+  --text: #2d2845;
+  --text-2: #6e6a80;
+  --border: #eae7f5;
+  --shadow: 0 4px 24px rgba(139, 124, 200, 0.10);
+  --shadow-lg: 0 12px 48px rgba(139, 124, 200, 0.16);
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(193, 182, 237, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 90%, rgba(168, 208, 178, 0.18) 0%, transparent 55%);
+  min-height: 100vh;
+  color: var(--text);
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+/* ── Smooth scroll ─────────────────────────────────────── */
+.chat-scroll {
+  scroll-behavior: smooth;
+}
+
+/* ── Glass card ────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ── Typing indicator ──────────────────────────────────── */
+@keyframes pulse-dot {
+
+  0%,
+  80%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.35;
+  }
+
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: pulse-dot 1.5s infinite ease-in-out both;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  display: block;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.30s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0s;
+}
+
+/* ── Fade-in ────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.4s ease both;
+}
+
+/* ── Orb background blobs ──────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+}

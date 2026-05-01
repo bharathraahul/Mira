@@ -1,0 +1,107 @@
+# ── Environment variables ────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ── Frontend dependencies & build ────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+frontend/.vite/
+frontend/.cache/
+dist/
+build/
+
+# ── Frontend logs ─────────────────────────────────────────
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ── Frontend lock files (keep one, ignore others) ─────────
+# Uncomment whichever you don't use:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pdb
+
+# ── Python virtual environments ───────────────────────────
+venv/
+.venv/
+env/
+.env/
+backend/venv/
+backend/.venv/
+ENV/
+
+# ── Python packaging ──────────────────────────────────────
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ── Python testing & coverage ─────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+
+# ── Python type checking ──────────────────────────────────
+.pytype/
+.pyre/
+
+# ── OS ───────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ── Editor & IDE ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ── Misc ──────────────────────────────────────────────────
+*.bak
+*.tmp
+*.temp
+.sass-cache/
+.eslintcache
+.stylelintcache
