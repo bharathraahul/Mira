@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
-import anthropic
+from openai import OpenAI
 import uuid
 import os
 from dotenv import load_dotenv
@@ -27,7 +27,12 @@ store = {
     "sessions": {},   # active chat sessions keyed by session_id
 }
 
-client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=os.environ.get("OPENROUTER_API_KEY"),
+)
+
+MODEL = "openai/gpt-4o-mini"
 
 
 # ── Pydantic models ──────────────────────────────────────────────────────────
@@ -96,13 +101,15 @@ def start_checkin():
         "completed": False,
     }
 
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
+    response = client.chat.completions.create(
+        model=MODEL,
         max_tokens=400,
-        system=build_system_prompt(),
-        messages=[{"role": "user", "content": "hi"}],
+        messages=[
+            {"role": "system", "content": build_system_prompt()},
+            {"role": "user", "content": "hi"},
+        ],
     )
-    ai_text = response.content[0].text
+    ai_text = response.choices[0].message.content
     store["sessions"][session_id]["messages"].append(
         {"role": "assistant", "content": ai_text}
     )
@@ -119,13 +126,15 @@ def send_message(body: ChatMessage):
 
     session["messages"].append({"role": "user", "content": body.message})
 
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
+    response = client.chat.completions.create(
+        model=MODEL,
         max_tokens=400,
-        system=build_system_prompt(),
-        messages=session["messages"],
+        messages=[
+            {"role": "system", "content": build_system_prompt()},
+            *session["messages"],
+        ],
     )
-    ai_text = response.content[0].text
+    ai_text = response.choices[0].message.content
 
     completed = "[CHECKIN_COMPLETE]" in ai_text
     clean_text = ai_text.replace("[CHECKIN_COMPLETE]", "").strip()
@@ -223,15 +232,15 @@ Write the report with EXACTLY these sections in this order. For each section hea
 
 Rules: Be factual and professional. Only include what was actually mentioned. Reference specific dates where it adds clinical value."""
 
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
+    response = client.chat.completions.create(
+        model=MODEL,
         max_tokens=2000,
         messages=[{"role": "user", "content": prompt}],
     )
 
     generated_at = datetime.now().isoformat()
     return {
-        "report": response.content[0].text,
+        "report": response.choices[0].message.content,
         "generated_at": generated_at,
         "checkin_count": len(store["checkins"]),
         "patient": u["name"],
